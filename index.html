@@ -27,7 +27,7 @@ p,h1{margin:0}
 .kanan{max-width:480px;gap:14px}
 .judul p{font-weight:600;color:#c5dccf}
 h1{font-size:38px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
-.pohon{position:relative;width:100%;aspect-ratio:360/312}
+.pohon{position:relative;width:100%;aspect-ratio:360/320}
 .pohon svg{position:absolute;inset:0;width:100%;height:100%}
 .pohon button{position:absolute;transform:translate(-50%,-50%);min-height:44px;padding:0 13px;border-radius:22px;font-size:14px;font-weight:800;background:#fff}
 .pohon [aria-pressed=true]{background:var(--c)}
@@ -65,16 +65,16 @@ input{width:100%;height:50px;padding:0 16px;border:2px solid #6b8076;border-radi
 <body>
 <header class="hero">
 <div class="judul">
-<p>Silsilah keluarga almarhum</p>
-<h1>Sukarmin bin Wiryo Tiyoso</h1>
+<p>Silsilah keluarga besar</p>
+<h1>Sukarmin &amp; Saliyem</h1>
 </div>
 <div class="kanan">
 <div class="pohon" id="pohon">
-<svg aria-hidden="true" viewBox="0 0 360 312">
+<svg aria-hidden="true" viewBox="0 0 360 320">
 <g fill="#1d5a43"><circle cx="74" cy="180" r="72"/><circle cx="286" cy="180" r="72"/><circle cx="112" cy="92" r="84"/><circle cx="248" cy="92" r="84"/><circle cx="180" cy="140" r="96"/></g>
 <g fill="#287a58"><circle cx="92" cy="80" r="56"/><circle cx="222" cy="74" r="58"/><circle cx="58" cy="168" r="46"/><circle cx="276" cy="166" r="50"/><circle cx="164" cy="136" r="54"/></g>
 <ellipse cx="180" cy="302" rx="150" ry="10" fill="#0c2a20"/>
-<g fill="none" stroke="#c98d55" stroke-linecap="round"><path d="M180 262C150 238 96 238 52 206" stroke-width="9"/><path d="M180 240C150 196 106 176 74 126" stroke-width="8"/><path d="M180 226C172 170 134 120 120 56" stroke-width="7"/><path d="M180 240L180 136" stroke-width="10"/><path d="M180 226C188 170 226 120 240 56" stroke-width="7"/><path d="M180 240C210 196 254 176 286 126" stroke-width="8"/><path d="M180 262C210 238 264 238 308 206" stroke-width="9"/></g>
+<g fill="none" stroke="#c98d55" stroke-linecap="round"><path d="M164 290C140 304 116 288 84 294" stroke-width="11"/><path d="M196 290C220 304 244 288 276 294" stroke-width="11"/><path d="M180 262C150 238 96 238 52 206" stroke-width="9"/><path d="M180 240C150 196 106 176 74 126" stroke-width="8"/><path d="M180 226C172 170 134 120 120 56" stroke-width="7"/><path d="M180 240L180 136" stroke-width="10"/><path d="M180 226C188 170 226 120 240 56" stroke-width="7"/><path d="M180 240C210 196 254 176 286 126" stroke-width="8"/><path d="M180 262C210 238 264 238 308 206" stroke-width="9"/></g>
 <path d="M164 222C168 262 160 288 140 302L220 302C200 288 192 262 196 222Z" fill="#c98d55"/>
 <path d="M184 222C184 262 190 290 200 302L220 302C200 288 192 262 196 222Z" fill="#a56d3b"/>
 <g fill="#ffcf4a"><circle cx="24" cy="238" r="7"/><circle cx="46" cy="242" r="7"/></g><g fill="#ffa184"><circle cx="40" cy="93" r="7"/><circle cx="60" cy="93" r="7"/></g><g fill="#8fd0ff"><circle cx="84" cy="22" r="7"/><circle cx="101" cy="22" r="7"/><circle cx="118" cy="22" r="7"/><circle cx="135" cy="22" r="7"/><circle cx="152" cy="22" r="7"/></g><g fill="#ffadcf"><circle cx="162" cy="103" r="7"/><circle cx="180" cy="103" r="7"/><circle cx="198" cy="103" r="7"/></g><g fill="#c8ea6a"><circle cx="225" cy="22" r="7"/><circle cx="242" cy="22" r="7"/><circle cx="259" cy="22" r="7"/></g><g fill="#cdb8ff"><circle cx="266" cy="93" r="7"/><circle cx="283" cy="93" r="7"/><circle cx="300" cy="93" r="7"/><circle cx="317" cy="93" r="7"/></g><g fill="#7fe3d0"><circle cx="298" cy="241" r="7"/><circle cx="318" cy="239" r="7"/></g><g fill="#ffffff"><circle cx="72" cy="235" r="4.5"/><circle cx="77" cy="239" r="4.5"/><circle cx="75" cy="245" r="4.5"/><circle cx="69" cy="245" r="4.5"/><circle cx="67" cy="239" r="4.5"/></g><circle cx="72" cy="240" r="3.5" fill="#e2467f"/><g fill="#ffffff"><circle cx="82" cy="88" r="4.5"/><circle cx="87" cy="92" r="4.5"/><circle cx="85" cy="98" r="4.5"/><circle cx="79" cy="98" r="4.5"/><circle cx="77" cy="92" r="4.5"/></g><circle cx="82" cy="93" r="3.5" fill="#e2467f"/>
@@ -107,6 +107,10 @@ const A = [
 { s: 'Iis', n: 'Iis Wahyuni', p: 'Nurhasan', x: 308, y: 206, c: '#7fe3d0', k: [['Zainal Ahmad Gazali'], ['Yazid Ramli']] }
 ];
 // ========================================================
+// Mbah Kakung dan Mbah Putri di akar pohon
+const mbah = { n: 'Sukarmin bin Wiryo Tiyoso', p: 'Saliyem', c: '#f2cda4', k: A.map((a) => { const [n, ...g] = a.n.split(', '); return [n, g.join(', ')]; }) };
+const akar = [['Sukarmin', 72], ['Saliyem', 288]];
+const kel = (i) => i < 0 ? mbah : A[i];
 const $ = (id) => document.getElementById(id);
 const cucu = A.flatMap((a, i) => a.k.map((k) => ({ i, n: k[0], g: k[1] || '', a: k[2] || [], p: k[3] || '', ket: 'Anak ' + a.s + ' dan ' + a.p.split(',')[0] })));
 const cicit = cucu.flatMap((k) => k.a.map((n) => ({ i: k.i, n, ket: 'Anak ' + k.n + (k.p ? ' dan ' + k.p.split(',')[0] : '') })));
@@ -117,24 +121,27 @@ const isi = {
   cicit: ['Cicit', cicit]
 };
 const semua = [
+{ i: -1, n: 'Sukarmin bin Wiryo Tiyoso', ket: 'Almarhum, suami Saliyem' },
+{ i: -1, n: 'Saliyem', ket: 'Almarhumah, istri Sukarmin' },
   ...A.map((a, i) => ({ i, n: a.n, ket: 'Anak, pasangan ' + a.p })),
   ...A.map((a, i) => ({ i, n: a.p, ket: 'Menantu, pasangan ' + a.n })),
   ...cucu.map((k) => ({ i: k.i, n: lengkap(k), ket: 'Cucu, ' + k.ket.replace('Anak', 'anak') })),
   ...cucu.filter((k) => k.p).map((k) => ({ i: k.i, n: k.p, ket: 'Pasangan ' + k.n })),
   ...cicit.map((k) => ({ ...k, ket: 'Cicit, ' + k.ket.replace('Anak', 'anak') }))
 ];
-const kartu = (o) => `<button type="button" class="k" data-i="${o.i}" style="--c:${A[o.i].c}"><span><b>${o.n}</b><small>${o.ket}</small></span></button>`;
+const kartu = (o) => `<button type="button" class="k" data-i="${o.i}" style="--c:${kel(o.i).c}"><span><b>${o.n}</b><small>${o.ket}</small></span></button>`;
 let tab = 'anak';
 const tekan = (el, on) => el.setAttribute('aria-pressed', on);
 
-$('pohon').insertAdjacentHTML('beforeend', A.map((a, i) => `<button type="button" data-i="${i}" style="--c:${a.c};left:${a.x / 3.6}%;top:${a.y / 3.12}%">${a.s}</button>`).join(''));
+$('pohon').insertAdjacentHTML('beforeend', A.map((a, i) => `<button type="button" data-i="${i}" style="--c:${a.c};left:${a.x / 3.6}%;top:${a.y / 3.2}%">${a.s}</button>`).join('') +
+  akar.map(([s, x]) => `<button type="button" class="akar" data-i="-1" style="--c:${mbah.c};left:${x / 3.6}%;top:${294 / 3.2}%">${s}</button>`).join(''));
 $('tab').innerHTML = Object.entries(isi).map(([id, v]) => `<button type="button" data-t="${id}">${v[0]} (${v[1].length})</button>`).join('');
 
 const pilih = (i) => {
-  const a = A[i];
-  document.querySelectorAll('#pohon button').forEach((b, j) => tekan(b, i === j));
+  const a = kel(i);
+  document.querySelectorAll('#pohon button').forEach((b) => tekan(b, +b.dataset.i === i));
   $('pilih').style.setProperty('--c', a.c);
-  $('pilih').innerHTML = `<div class="ortu"><small>Anak ke-${i + 1}</small><b>${a.n}</b>dan ${a.p}</div>` +
+  $('pilih').innerHTML = `<div class="ortu"><small>${i < 0 ? 'Almarhum dan almarhumah' : 'Anak ke-' + (i + 1)}</small><b>${a.n}</b>dan ${a.p}</div>` +
     (a.k.length ? `<ul>${a.k.map((k) => `<li>${k[0]}${k[1] ? ` <small>${k[1]}</small>` : ''}${k[3] ? `<small class="dan">dan ${k[3]}</small>` : ''}${k[2] ? `<ul>${k[2].map((c) => `<li>${c}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>` : '');
 };
 const tampil = () => {
@@ -150,7 +157,7 @@ $('pohon').addEventListener('click', (e) => { const b = e.target.closest('button
 $('daftar').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { pilih(+b.dataset.i); $('pohon').scrollIntoView(); } });
 $('tab').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; tampil(); } });
 $('cari').addEventListener('input', tampil);
-pilih(0);
+pilih(-1);
 tampil();
 }
 </script>
